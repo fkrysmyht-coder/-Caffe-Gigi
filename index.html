@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caffe Gigi | East Circular Quay, Sydney Harbour</title>
+  <meta name="description" content="Italian soul. Sydney Harbour. Alfresco waterfront café & sunset spritz bar at Kiosk 1/14 Circular Quay E, Sydney NSW 2000. Coffee & breakfast from 7 am." />
+  <meta property="og:title" content="Caffe Gigi — Italian soul. Sydney Harbour." />
+  <meta property="og:description" content="Coffee and breakfast from 7 am, Sicilian all-day plates, milkshakes & sunset Aperol Spritz on East Circular Quay." />
+  <meta property="og:image" content="assets/hero-harbour.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Caffe Gigi",
+    "slogan": "Italian soul. Sydney Harbour.",
+    "url": "https://caffegigi.com.au/",
+    "telephone": "+61451661040",
+    "priceRange": "AU$1-20",
+    "servesCuisine": ["Italian", "Cafe", "Breakfast", "Cocktails"],
+    "acceptsReservations": "False",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Kiosk 1/14 Circular Quay E",
+      "addressLocality": "Sydney",
+      "addressRegion": "NSW",
+      "postalCode": "2000",
+      "addressCountry": "AU"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -33.8599,
+      "longitude": 151.2130
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+        "opens": "07:00",
+        "closes": "20:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Friday", "Saturday", "Sunday"],
+        "opens": "07:00",
+        "closes": "22:30"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "3.3",
+      "reviewCount": "370"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Top Live Strip -->
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <div class="strip-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Open Now · Sydney</span>
+        <span id="sydneyClock" style="opacity:0.75;font-weight:500;"></span>
+      </div>
+      <div class="strip-note">
+        <span data-i18n-html="strip_note">Walk-ins only · No bookings · <strong>10% weekend</strong> · <strong>15% public holiday</strong> surcharge · Tips always optional</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-wrap">
+      <a href="#top" class="brand" aria-label="Caffe Gigi Home">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- Minimal bespoke pink cup SVG crest -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9H17V14C17 17.0376 14.5376 19.5 11.5 19.5C8.46243 19.5 6 17.0376 6 14V9Z" fill="#E06D8C" stroke="#0D2238" stroke-width="1.5"/>
+            <path d="M17 10.5H18.5C19.8807 10.5 21 11.6193 21 13C21 14.3807 19.8807 15.5 18.5 15.5H17" stroke="#0D2238" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M9 5.5C9 4.5 9.8 4 9.8 3M13.5 5.5C13.5 4.5 14.3 4 14.3 3" stroke="#C84F71" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Caffe Gigi</span>
+          <span class="brand-sub">Circular Quay · Sydney</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#vibe" data-i18n="nav_vibe">The Vibe</a></li>
+          <li><a href="#menu" data-i18n="nav_menu">Menu</a></li>
+          <li><a href="#builder" data-i18n="nav_builder">Pink Cup Lab</a></li>
+          <li><a href="#quay" data-i18n="nav_quay">Harbour Guide</a></li>
+          <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+          <li><a href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
+          <li><a href="#visit" data-i18n="nav_visit">Visit</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="it">IT</button>
+          <button class="lang-btn" data-lang="ar">ع</button>
+        </div>
+        <button class="bag-btn" id="openBagBtn" aria-label="Open order bag">
+          <span aria-hidden="true">🛍️</span>
+          <span class="bag-label" data-i18n="bag_btn">Order Bag</span>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span aria-hidden="true">✨</span>
+            <span data-i18n="hero_badge">East Circular Quay · Sydney Harbour</span>
+          </div>
+          <h1 data-i18n-html="hero_h1">Italian soul. <em>Sydney Harbour.</em></h1>
+          <div class="hero-quote" data-i18n="hero_quote">“Pink isn’t a colour. It’s an attitude.”</div>
+          <p class="hero-lead" data-i18n="hero_lead">Coffee and breakfast from 7 am, Sicilian all-day plates, famous whipped-cream milkshakes, then sunset Aperol Spritz right on the water — a few steps from the ferry wharves on the walk to the Opera House.</p>
+
+          <div class="hero-ctas">
+            <a href="#menu" class="btn btn-primary" data-i18n="hero_cta_menu">Explore the Menu</a>
+            <a href="#builder" class="btn btn-outline" data-i18n="hero_cta_builder">Build Your Pink Cup</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong data-i18n="stat1_val">7:00 AM</strong>
+              <span data-i18n="stat1_lbl">Elite Caffè daily</span>
+            </div>
+            <div class="stat-item">
+              <strong data-i18n="stat2_val">100%</strong>
+              <span data-i18n="stat2_lbl">Alfresco harbour tables</span>
+            </div>
+            <div class="stat-item">
+              <strong data-i18n="stat3_val">AU$1–20</strong>
+              <span data-i18n="stat3_lbl">Avg. coffee &amp; snack</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="assets/hero-harbour.jpg" alt="Caffe Gigi pink terrace overlooking Sydney Harbour Bridge" />
+          </div>
+          <div class="hero-float-pill">
+            <span>⛵</span>
+            <span data-i18n="float_pill">Operas &amp; Ferries View</span>
+          </div>
+          <div class="hero-float-card">
+            <div class="hero-float-thumb">
+              <img src="assets/bacon-egg-roll.jpg" alt="Trending Bacon and Egg Roll" />
+            </div>
+            <div>
+              <strong data-i18n="float_title">Bacon &amp; Egg Roll</strong>
+              <span data-i18n="float_sub">Trending · AU$15.00 · Until 11 am</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Ribbon -->
+    <div class="ribbon-bar" aria-label="Highlights">
+      <div class="container ribbon-track">
+        <span class="ribbon-item"><span class="ribbon-dot"></span><span data-i18n="r1">Italian Elite Caffè</span></span>
+        <span class="ribbon-item"><span class="ribbon-dot"></span><span data-i18n="r2">Look for the Pink Cups</span></span>
+        <span class="ribbon-item"><span class="ribbon-dot"></span><span data-i18n="r3">Every Table Outdoors</span></span>
+        <span class="ribbon-item"><span class="ribbon-dot"></span><span data-i18n="r4">Sun or Shade Seating</span></span>
+        <span class="ribbon-item"><span class="ribbon-dot"></span><span data-i18n="r5">Zero Hidden Tips</span></span>
+        <span class="ribbon-item"><span class="ribbon-dot"></span><span data-i18n="r6">Weather Permitting</span></span>
+      </div>
+    </div>
+
+    <!-- Day Rhythm & Transparency -->
+    <section class="section" id="vibe">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="vibe_eyebrow">From Dawn to Spritz</span>
+          <h2 data-i18n="vibe_title">Three moods on East Circular Quay</h2>
+          <p data-i18n="vibe_lead">Whether you are hopping off a morning ferry, finishing an Opera House tour, or watching the Harbour Bridge glow at dusk, pick a table in the sun or out of it.</p>
+        </div>
+
+        <div class="rhythm-grid" id="rhythmGrid"></div>
+
+        <div class="transparency-banner">
+          <div class="trans-item">
+            <div class="trans-icon">🧾</div>
+            <div>
+              <strong data-i18n="trans_1_t">Transparent Surcharges</strong>
+              <p data-i18n="trans_1_d">10% applies on weekends and 15% on public holidays — shown upfront in our menu and live order bag.</p>
+            </div>
+          </div>
+          <div class="trans-item">
+            <div class="trans-icon">💧</div>
+            <div>
+              <strong data-i18n="trans_2_t">Tips Are Always Optional</strong>
+              <p data-i18n="trans_2_d">No pressure, ever. Just great Italian coffee, table water on arrival, and honest harbour pricing.</p>
+            </div>
+          </div>
+          <div class="trans-item">
+            <div class="trans-icon">🪑</div>
+            <div>
+              <strong data-i18n="trans_3_t">No Bookings Required</strong>
+              <p data-i18n="trans_3_d">Every table is alfresco right on the promenade. Just arrive, grab a seat in the sun or shade, and relax.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Interactive Menu -->
+    <section class="section section-soft" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="menu_eyebrow">Full Menu · AUD</span>
+          <h2 data-i18n="menu_title">Crafted for the harbour</h2>
+          <p data-i18n="menu_lead">Real prices straight from our kiosk board. Filter by craving or search any dish — tap to add to your takeaway pickup bag.</p>
+        </div>
+
+        <div class="menu-toolbar">
+          <div class="filter-pills" id="menuFilters"></div>
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="menuSearch" placeholder="Search coffee, milkshake, pasta…" />
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+
+        <p class="menu-footnote" data-i18n="menu_note">Alternative milks or flavoured syrups +$1 · Fresh whipped cream +$1.50 · Ice-cream scoop +$3 · 10% weekend / 15% public holiday surcharge.</p>
+      </div>
+    </section>
+
+    <!-- Pink Cup Lab Builder -->
+    <section class="section section-blush" id="builder">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="builder_eyebrow">Interactive Pink-Cup Lab</span>
+          <h2 data-i18n="builder_title">Build your signature Gigi drink</h2>
+          <p data-i18n="builder_lead">Mix your dream iced matcha, pink-cup Elite Caffè latte, or decadent milkshake — customise milk, toppings, and a name for your cup.</p>
+        </div>
+
+        <div class="builder-shell">
+          <div class="builder-preview">
+            <img id="builderImg" src="assets/pink-coffee.jpg" alt="Custom Caffe Gigi drink preview" />
+            <div class="cup-overlay">
+              <small>Kiosk 1 · Pink Cup</small>
+              <strong id="cupTitle">Pink-Cup Iced Latte</strong>
+              <span id="cupSubtitle">Full Cream · Keep It Classic</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="builder-group">
+              <span class="builder-label" data-i18n="b_base_lbl">1. Choose Your Drink Base</span>
+              <div class="choice-row" id="baseChoices"></div>
+            </div>
+            <div class="builder-group">
+              <span class="builder-label" data-i18n="b_milk_lbl">2. Choose Your Milk</span>
+              <div class="choice-row" id="milkChoices"></div>
+            </div>
+            <div class="builder-group">
+              <span class="builder-label" data-i18n="b_extra_lbl">3. Finishing Touch</span>
+              <div class="choice-row" id="extraChoices"></div>
+            </div>
+            <div class="builder-group">
+              <label class="builder-label" for="cupNameInput" data-i18n="b_name_lbl">4. Name on Your Pink Cup</label>
+              <input class="builder-input" id="cupNameInput" type="text" maxlength="24" placeholder="e.g., Luca, Sam, Opera Tour…" />
+            </div>
+
+            <div class="builder-summary">
+              <div class="builder-total">
+                <span data-i18n="b_total_lbl">Pickup Drink Total</span>
+                <strong id="builderPrice">AU$8.50</strong>
+              </div>
+              <button class="btn btn-primary" id="addCustomDrinkBtn" data-i18n="b_add_btn">Add Custom Drink to Bag</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Harbour Guide & Crowd Flow -->
+    <section class="section section-navy" id="quay">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow eyebrow-light" data-i18n="quay_eyebrow">Local Know-How</span>
+          <h2 data-i18n="quay_title">Quay Etiquette &amp; Peak Ferry Times</h2>
+          <p data-i18n="quay_lead">Straight from our regulars and harbour team — know the calmest hours for a quiet espresso and how to outsmart Circular Quay’s most confident regulars.</p>
+        </div>
+
+        <div class="quay-grid">
+          <div class="crowd-card">
+            <h3 data-i18n="crowd_title">Typical Friday Flow</h3>
+            <p class="crowd-sub" data-i18n="crowd_sub">Based on harbour foot traffic along East Circular Quay.</p>
+            <div class="crowd-bars" id="crowdBars"></div>
+            <div class="crowd-legend">
+              <span><i class="legend-dot" style="background:#67d3d9;"></i><span data-i18n="leg_calm">Calm morning espresso</span></span>
+              <span><i class="legend-dot" style="background:#e06d8c;"></i><span data-i18n="leg_steady">Steady lunch buzz</span></span>
+              <span><i class="legend-dot" style="background:#d95334;"></i><span data-i18n="leg_peak">Peak sunset &amp; ferry rush</span></span>
+            </div>
+          </div>
+
+          <div class="tips-card">
+            <h3 data-i18n="tips_title">4 Insider Harbour Tips</h3>
+            <div class="tip-list" id="tipsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="gal_eyebrow">Life in Pink</span>
+          <h2 data-i18n="gal_title">Postcards from Kiosk 1</h2>
+          <p data-i18n="gal_lead">Tap any photograph to open full-screen view.</p>
+        </div>
+
+        <div class="gallery-filters" id="galleryFilters"></div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section section-soft" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="rev_eyebrow">Honest Voices</span>
+          <h2 data-i18n="rev_title">Google Reviews &amp; Our Promise</h2>
+          <p data-i18n="rev_lead">We display our real Google rating (3.3 ★ across 370 reviews) openly — listening closely to what guests love most and addressing every surcharge, tip, and seagull note.</p>
+        </div>
+
+        <div class="reviews-layout">
+          <div class="rating-summary">
+            <div class="rating-big">
+              <div class="rating-num">3.3</div>
+              <div>
+                <div class="stars" aria-label="3.3 out of 5 stars">★★★☆☆</div>
+                <div class="rating-sub" data-i18n="rev_count_lbl">370 Google reviews · Live snapshot</div>
+              </div>
+            </div>
+            <div id="reviewDist"></div>
+            <div class="promise-box">
+              <strong data-i18n="promise_t">Our 2026 Clarity Pledge</strong>
+              <span data-i18n="promise_d">Guests asked for clearer pricing and even friendlier welcomes — so every surcharge is now disclosed upfront here, water greets your table, and tips stay 100% optional.</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="review-topics" id="reviewTopics"></div>
+            <div class="review-list" id="reviewList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Offline Stylized Map -->
+    <section class="section" id="visit">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="loc_eyebrow">Find the Pink Kiosk</span>
+          <h2 data-i18n="loc_title">Right on the walk to the Opera House</h2>
+          <p data-i18n="loc_lead">Steps from the Circular Quay ferry wharves with unobstructed views across the water to Sydney Harbour Bridge.</p>
+        </div>
+
+        <div class="location-grid">
+          <div class="map-card" aria-label="Stylized map of East Circular Quay Sydney Harbour">
+            <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+              <!-- Harbour Water -->
+              <rect width="640" height="420" fill="#cfe8f1"/>
+              <path d="M0 160 Q140 130 280 155 T640 135 L640 0 L0 0 Z" fill="#b4dceb" opacity="0.7"/>
+              <path d="M0 245 Q180 215 360 238 T640 210" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.5"/>
+              <path d="M40 110 Q210 85 380 108 T620 88" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0.45"/>
+
+              <!-- Sydney Harbour Bridge (Top Left Arch) -->
+              <path d="M18 112 Q145 14 272 112" fill="none" stroke="#0d2238" stroke-width="6"/>
+              <path d="M18 112 L272 112" stroke="#0d2238" stroke-width="5"/>
+              <rect x="6" y="76" width="18" height="44" rx="2" fill="#5e6d7a"/>
+              <rect x="264" y="76" width="18" height="44" rx="2" fill="#5e6d7a"/>
+              <text x="145" y="138" text-anchor="middle" fill="#0d2238" font-size="11" font-weight="700" font-family="sans-serif">HARBOUR BRIDGE</text>
+
+              <!-- Sydney Opera House Sails (Top Right) -->
+              <path d="M465 118 Q485 62 522 72 Q502 104 498 118 Z" fill="#fffdf9" stroke="#9db2c0" stroke-width="1.2"/>
+              <path d="M492 118 Q518 48 564 60 Q536 96 530 118 Z" fill="#fffdf9" stroke="#9db2c0" stroke-width="1.2"/>
+              <path d="M524 118 Q554 70 592 84 Q568 106 560 118 Z" fill="#f7f3eb" stroke="#9db2c0" stroke-width="1.2"/>
+              <text x="530" y="138" text-anchor="middle" fill="#0d2238" font-size="11" font-weight="700" font-family="sans-serif">OPERA HOUSE</text>
+
+              <!-- East Circular Quay Promenade & Land -->
+              <path d="M0 330 Q180 315 340 318 L430 220 Q470 175 540 165 L640 165 L640 420 L0 420 Z" fill="#f5efe4"/>
+              <path d="M0 316 Q180 301 334 304 L424 206 Q466 162 538 152 L640 152" fill="none" stroke="#e2d7c5" stroke-width="10"/>
+
+              <!-- Ferry Wharves -->
+              <g fill="#7c98aa">
+                <rect x="92" y="254" width="14" height="52" rx="3"/>
+                <rect x="148" y="252" width="14" height="54" rx="3"/>
+                <rect x="204" y="250" width="14" height="56" rx="3"/>
+                <rect x="260" y="248" width="14" height="56" rx="3"/>
+              </g>
+              <text x="180" y="340" text-anchor="middle" fill="#4d6073" font-size="11" font-weight="700" font-family="sans-serif">CIRCULAR QUAY WHARVES</text>
+
+              <!-- Royal Botanic Path -->
+              <path d="M475 235 Q555 245 640 275 L640 420 L450 420 Z" fill="#d9e8d2"/>
+              <text x="556" y="342" text-anchor="middle" fill="#3b6944" font-size="11" font-weight="700" font-family="sans-serif">ROYAL BOTANIC</text>
+
+              <!-- Walking Route Dashed -->
+              <path d="M275 304 Q350 282 394 236 Q442 184 495 148" fill="none" stroke="#e06d8c" stroke-width="3" stroke-dasharray="6 6"/>
+
+              <!-- Caffe Gigi Pin -->
+              <g transform="translate(394, 232)">
+                <circle r="28" fill="#e06d8c" opacity="0.20"/>
+                <circle r="15" fill="#c84f71" stroke="#fff" stroke-width="3.5"/>
+                <text y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="sans-serif">G</text>
+              </g>
+              <rect x="304" y="176" width="180" height="32" rx="16" fill="#0d2238"/>
+              <text x="394" y="196" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="sans-serif">Caffe Gigi · Kiosk 1</text>
+
+              <!-- Ferry Icon -->
+              <text x="348" y="114" font-size="20">⛴️</text>
+            </svg>
+            <div class="map-badge">📍 Kiosk 1/14 Circular Quay E · 46Q7+G2</div>
+          </div>
+
+          <div class="info-card">
+            <div>
+              <h3 data-i18n="info_h">Caffe Gigi Circular Quay</h3>
+              <div class="info-rows">
+                <div class="info-row">
+                  <span>📍</span>
+                  <div>
+                    <strong data-i18n="lbl_addr">Address</strong>
+                    <p>Kiosk 1/14 Circular Quay E, Sydney NSW 2000, Australia</p>
+                  </div>
+                </div>
+                <div class="info-row">
+                  <span>🕒</span>
+                  <div>
+                    <strong data-i18n="lbl_hours">Opening Hours (Weather Permitting)</strong>
+                    <p data-i18n="hours_row_1">Mon – Thu: 7:00 AM – 8:30 PM</p>
+                    <p data-i18n="hours_row_2">Fri – Sun: 7:00 AM – 10:30 PM</p>
+                    <p style="font-size:0.84rem;color:var(--pink-deep);" data-i18n="hours_row_3">Breakfast served daily 7:00 – 11:00 AM</p>
+                  </div>
+                </div>
+                <div class="info-row">
+                  <span>📞</span>
+                  <div>
+                    <strong data-i18n="lbl_phone">Phone &amp; Takeaway</strong>
+                    <p><a href="tel:+61451661040">+61 451 661 040</a></p>
+                  </div>
+                </div>
+                <div class="info-row">
+                  <span>🧭</span>
+                  <div>
+                    <strong data-i18n="lbl_code">Google Plus Code</strong>
+                    <p>46Q7+G2 Sydney NSW · -33.8599, 151.2130</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="location-actions">
+              <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Caffe+Gigi+Kiosk+1%2F14+Circular+Quay+E+Sydney+NSW+2000" target="_blank" rel="noopener noreferrer" data-i18n="btn_dir">Get Directions</a>
+              <button class="btn btn-outline" id="copyAddrBtn" data-i18n="btn_copy">Copy Address</button>
+              <button class="btn btn-navy" id="openPolicyBtn" data-i18n="btn_policy">Quay Info &amp; Surcharges</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section" style="padding-top:16px;">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="eyebrow eyebrow-light" data-i18n="news_eyebrow">Harbour Notes</span>
+            <h3 data-i18n="news_title">Sunset spritz nights &amp; seasonal drops</h3>
+            <p data-i18n="news_lead">Sign up for new matcha clouds, Christmas &amp; NYE harbour hours, and fresh weekend specials at Kiosk 1.</p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="newsEmail" required placeholder="Your email address" />
+            <button type="submit" class="btn btn-primary" data-i18n="news_btn">Join the List</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>Caffe Gigi</h4>
+          <p data-i18n="foot_desc">Italian soul. Sydney Harbour. Casual alfresco café &amp; spritz bar at Kiosk 1, East Circular Quay.</p>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="foot_c1">Explore</h5>
+          <ul>
+            <li><a href="#vibe" data-i18n="nav_vibe">The Vibe</a></li>
+            <li><a href="#menu" data-i18n="nav_menu">Menu</a></li>
+            <li><a href="#builder" data-i18n="nav_builder">Pink Cup Lab</a></li>
+            <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="foot_c2">Hours</h5>
+          <ul>
+            <li data-i18n="hours_row_1">Mon – Thu: 7:00 AM – 8:30 PM</li>
+            <li data-i18n="hours_row_2">Fri – Sun: 7:00 AM – 10:30 PM</li>
+            <li data-i18n="hours_row_3">Breakfast 7:00 – 11:00 AM</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="foot_c3">Contact</h5>
+          <ul>
+            <li>Kiosk 1/14 Circular Quay E</li>
+            <li>Sydney NSW 2000, Australia</li>
+            <li><a href="tel:+61451661040">+61 451 661 040</a></li>
+            <li><a href="https://caffegigi.com.au" target="_blank" rel="noopener noreferrer">caffegigi.com.au</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="foot_copy">© 2026 Caffe Gigi Circular Quay · Sydney NSW 2000</span>
+        <span data-i18n="foot_right">Pickup prices shown in AUD · Weather permitting</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Order Bag Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Order Bag">
+    <div class="drawer-head">
+      <h3 data-i18n="drawer_title">Your Pickup Bag</h3>
+      <button class="close-btn" id="closeBagBtn" aria-label="Close bag">×</button>
+    </div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div style="font-size:0.78rem;font-weight:700;color:var(--ink-soft);" data-i18n="sur_lbl">Preview pricing day:</div>
+      <div class="surcharge-switch">
+        <button class="sur-btn active" data-rate="0" data-i18n="sur_wk">Weekday (0%)</button>
+        <button class="sur-btn" data-rate="0.10" data-i18n="sur_we">Weekend (+10%)</button>
+        <button class="sur-btn" data-rate="0.15" data-i18n="sur_ph">Holiday (+15%)</button>
+      </div>
+      <div class="totals-line"><span data-i18n="sub_lbl">Subtotal</span><strong id="subAmt">AU$0.00</strong></div>
+      <div class="totals-line"><span data-i18n="sur_amt_lbl">Day Surcharge</span><strong id="surAmt">AU$0.00</strong></div>
+      <div class="totals-line grand"><span data-i18n="grand_lbl">Estimated Total (AUD)</span><strong id="grandAmt">AU$0.00</strong></div>
+      <p class="drawer-tip-note" data-i18n="tip_note">Tips are never added automatically. Pay at Kiosk 1 when you collect.</p>
+      <button class="btn btn-primary" style="width:100%;" id="checkoutBtn" data-i18n="checkout_btn">Confirm Takeaway Order</button>
+    </div>
+  </aside>
+
+  <!-- Policy / Order Confirmation Modal -->
+  <div class="modal" id="infoModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="close-btn" id="closeModalBtn" style="position:absolute;top:18px;inset-inline-end:18px;">×</button>
+      <h3 id="modalTitle">Harbour Info &amp; Transparent Pricing</h3>
+      <div id="modalBody" style="font-size:0.94rem;color:var(--ink-soft);line-height:1.65;"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-close" id="lbClose" aria-label="Close image">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image">‹</button>
+    <div class="lightbox-inner">
+      <img id="lbImg" src="" alt="" />
+      <p class="lightbox-caption" id="lbCap"></p>
+    </div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next image">›</button>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
